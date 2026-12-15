@@ -1,1 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Turkish → Armenian Vocabulary Trainer</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Serif+Armenian:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#12151C;--sf:#1A1F2A;--bd:#2F3748;--ink:#EDE7D9;--mut:#9BA3B4;--ac:#C9A24B;--acx:#1A1408;--ok:#7CC49A;--okb:rgba(124,196,154,.14);--no:#E08A7C;--nob:rgba(224,138,124,.14);--wn:#E0B45C;--wnb:rgba(224,180,92,.14);--hov:#222938;--inp:#3A4358;--trk:#2A3140}
+[data-theme=light]{--bg:#FAF7F0;--sf:#fff;--bd:#DDD6C6;--ink:#1F2430;--mut:#6B6F7B;--ac:#8C5E0B;--acx:#fff;--ok:#1F7A45;--okb:#E3F3E8;--no:#B23A2C;--nob:#FBE7E3;--wn:#9A6A0A;--wnb:#FBF0D5;--hov:#F2EDE0;--inp:#CFC7B4;--trk:#E8E2D3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Source Serif 4','Noto Serif Armenian',Georgia,serif}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2{margin:0;font-weight:600}h2{font-size:24px}
+.wrap{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+.top{border-bottom:1px solid var(--bd);background:var(--bg);position:sticky;top:0;z-index:20}
+.top .wrap{padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tabs{max-width:860px;margin:-4px auto 0;padding:0 16px 8px;display:flex;flex-wrap:wrap;gap:2px 22px}
+.brand{font-size:20px;font-weight:600;letter-spacing:.02em;margin-right:6px}
+.seg{display:inline-flex;border:1px solid var(--bd);border-radius:4px;overflow:hidden}
+.seg button{background:none;border:0;padding:5px 14px;cursor:pointer;color:var(--mut);font-size:15px}
+.seg button.on{background:var(--ac);color:var(--acx);font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0}.sp{flex:1}
+.btn{border:1px solid var(--bd);background:transparent;border-radius:4px;padding:7px 15px;cursor:pointer;font-size:15px;font-weight:600}
+.btn:hover{background:var(--hov)}.btn:disabled{opacity:.4;cursor:default}
+.btn.p{background:var(--ac);border-color:var(--ac);color:var(--acx)}.btn.p:hover{opacity:.9}
+.btn.ok{color:var(--ok);border-color:var(--ok)}.btn.ok:hover{background:var(--okb)}
+.btn.no{color:var(--no);border-color:var(--no)}.btn.no:hover{background:var(--nob)}
+.btn.wn{color:var(--wn);border-color:var(--wn)}.btn.wn:hover{background:var(--wnb)}
+.btn.big{padding:15px 10px;font-size:18px}
+.tab{background:none;border:0;border-bottom:2px solid transparent;padding:5px 0;cursor:pointer;font-size:15px;color:var(--mut)}
+.tab:hover{color:var(--ink)}.tab.on{color:var(--ink);border-bottom-color:var(--ac);font-weight:600}
+.inp{width:100%;border:1px solid var(--inp);border-radius:4px;padding:8px 11px;background:var(--sf);min-width:0}
+.inp.sm{width:auto;padding:5px 9px;font-size:15px}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:6px;padding:24px}
+.head{margin-bottom:4px}
+.mut{color:var(--mut)}.small{font-size:14px}.center{text-align:center}
+.big-t{font-size:clamp(2.2rem,7vw,3.6rem);font-weight:600;line-height:1.2;word-break:break-word}
+.bd{display:inline-block;padding:0 8px;border:1px solid currentColor;border-radius:3px;font-size:13px;font-style:italic}
+.b-n{color:var(--mut)}.b-r{color:var(--no)}.b-g{color:var(--ok)}.b-i{color:var(--ac)}
+.bar{display:flex;height:4px;border-radius:2px;background:var(--trk);overflow:hidden;margin:8px 0}
+.bar i{display:block;transition:width .3s}
+.scene{perspective:1200px;cursor:pointer}
+.inner{position:relative;min-height:300px;transition:transform .45s;transform-style:preserve-3d}
+.inner.flipped{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column}
+.face .mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px}
+.back{transform:rotateY(180deg)}
+.grid{display:grid;gap:10px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:600px){.g4{grid-template-columns:1fr 1fr}.g3.keep{grid-template-columns:1fr}}
+.opt{text-align:left;font-size:19px;padding:13px 16px}
+.opt.right{background:var(--okb);border-color:var(--ok);color:var(--ok)}.opt.wrong{background:var(--nob);border-color:var(--no);color:var(--no)}
+.tile{min-height:70px;font-size:19px;font-weight:600;border-radius:4px;border:1px solid var(--bd);background:var(--sf);cursor:pointer;padding:10px}
+.tile:hover{border-color:var(--ac)}.tile.sel{background:var(--hov);border-color:var(--ac)}.tile.done{background:var(--okb);border-color:var(--ok);color:var(--ok);cursor:default}.tile.bad{background:var(--nob);border-color:var(--no)}
+.note{padding:12px 14px;border-radius:4px;margin-top:14px;border-left:3px solid}.note.ok{background:var(--okb);border-color:var(--ok)}.note.no{background:var(--nob);border-color:var(--no)}
+.ans{border:1px dashed var(--inp);border-radius:4px;padding:16px;margin:14px 0}.ans.hid{color:var(--mut)}
+#tmr{font-variant-numeric:tabular-nums;font-weight:700}#tmr.late{color:var(--no)}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:50;align-items:flex-start;justify-content:center;padding:4vh 12px;overflow:auto}.modal.open{display:flex}
+.sheet{background:var(--bg);border:1px solid var(--bd);border-radius:6px;width:100%;max-width:860px;padding:20px}
+.mrow{display:grid;grid-template-columns:1fr 1fr 90px 1fr 40px;gap:6px;margin-bottom:6px}
+@media(max-width:720px){.mrow{grid-template-columns:1fr 1fr}.mrow .btn{grid-column:span 2}}
+.drow{display:grid;grid-template-columns:1fr auto auto auto;gap:8px;align-items:center;margin-bottom:8px}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{border-bottom:1px solid var(--bd);padding:5px 8px;text-align:left}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:4px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:120}
+.gate{position:fixed;inset:0;background:var(--bg);z-index:100;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px}
+.gate h1{font-size:34px;margin-bottom:6px}.gate .row{justify-content:center;margin-top:24px}
+.btn.sm{padding:3px 0;min-width:36px;font-size:14px}.btn.on{background:var(--ac);border-color:var(--ac);color:var(--acx)}
+.hidden{display:none!important}
+.hide-t .hid-t{display:none!important}
+@media(prefers-reduced-motion:reduce){.inner,.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brand">Türkçe · Հայերեն</div>
+  <div class="seg" role="group" aria-label="Role"><button id="r-student" onclick="setRole('student')">Student</button><button id="r-teacher" onclick="setRole('teacher')">Teacher</button></div>
+  <span class="sp"></span>
+  <span class="hid-t"><select id="decksel" class="inp sm" aria-label="Active deck" onchange="switchDeck(this.value);this.blur()"></select></span>
+  <button class="btn hid-t" onclick="openMgr('words')">Words &amp; Decks</button>
+  <button class="btn" id="themebtn" onclick="toggleTheme()">Light theme</button>
+</div><nav class="tabs hid-t" id="tabs" aria-label="Learning mode"></nav></header>
+<main class="wrap" id="main"></main>
+<div id="modal" class="modal" onclick="if(event.target===this)closeMgr()"><div class="sheet" role="dialog" aria-modal="true"><div id="mbody"></div></div></div>
+<div id="gate" class="gate"><div><h1>Türkçe · Հայերեն</h1><p class="mut">Are you a teacher or a student?</p><div class="row"><button class="btn p big" onclick="setRole('student')">I'm a student</button><button class="btn big" onclick="setRole('teacher')">I'm a teacher</button></div><p class="small mut">You can switch at any time from the top of the page.</p></div></div>
+<div id="toast"></div>
 
+<script>
+/* ============ Utilities ============ */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9);
+const rand=a=>a[Math.random()*a.length|0];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const hash=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return h};
+const L=(x,k)=>`<span lang="${k}">${esc(x)}</span>`;
+function toast(m){const t=$('#toast');t.textContent=m;t.style.opacity=1;clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.opacity=0,2200)}
+function copy(text,msg='Copied to clipboard'){
+  const fb=()=>{const a=document.createElement('textarea');a.value=text;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast(msg)}catch(e){toast('Copy failed')}a.remove()};
+  navigator.clipboard?navigator.clipboard.writeText(text).then(()=>toast(msg),fb):fb();
+}
+/* Lenient matching: ignores case, Turkish diacritics (ç ğ ı İ ö ş ü), punctuation and (parentheses) */
+const nm=s=>String(s).replace(/\(.*?\)/g,'').toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/[^\p{L}\p{N}\s]/gu,'').replace(/\s+/g,' ').trim();
+const variants=a=>a.split(/[,;\/]/).map(s=>s.trim()).filter(Boolean);
+
+/* ============ Data & persistence ============ */
+const KEY='trhy-v2',OLD='tr-hy-trainer-v1';
+const mk=(tr,hy,pos='',note='')=>({id:uid(),tr,hy,pos,note,my:'',box:0,due:'',st:'new'}); // st: new | unk | known
+const SAMPLE=[['sigorta','ապահովագրություն','noun'],['abone','բաժանորդ','noun'],['acil','շտապ','adj'],['ev','տուն','noun'],['su','ջուր','noun'],['ekmek','հաց','noun'],['kitap','գիրք','noun'],['okul','դպրոց','noun'],['arkadaş','ընկեր','noun'],['güzel','գեղեցիկ','adj'],['merhaba','բարև','greeting'],['teşekkürler','շնորհակալություն','phrase'],['ödeme','վճարում','noun'],['sözleşme','պայմանագիր','noun']];
+/* Built-in content: the diplomatic-visits deck (from the Turkish–Russian dictionary page) and example hints for the starter words.
+   Armenian is a study translation; the Russian original is kept in each card's note. Each seed runs once (tracked in S.seeded). */
+const DIP=[
+["Cumhurbaşkanı / Devlet Başkanı sıfatıyla yurtdışı gezisi yapmak","նախագահի կարգավիճակով արտասահմանյան այց կատարել","verb phrase","RU: совершать зарубежную поездку в качестве президента"],
+["Rusya Başbakanı'nın başkanlığındaki heyet (ti)","Ռուսաստանի վարչապետի գլխավորությամբ պատվիրակություն","phrase","RU: делегация во главе с премьер-министром РФ"],
+["başında ... bulunan heyet // -nIn başkanlık ettiği heyet","ինչ-որ մեկի գլխավորած պատվիրակություն","phrase","RU: делегация во главе с кем-л. · Related: heyet (delegation)"],
+["beraberindeki heyet","ուղեկցող պատվիրակություն","phrase","RU: сопровождающая делегация"],
+["beraberindekiler","ուղեկցող անձինք","noun","RU: сопровождающие лица"],
+["beş kişilik heyet // beş kişiden oluşan heyet // sayısı beşi bulan heyet","հինգ հոգուց բաղկացած պատվիրակություն","phrase","RU: делегация, состоящая из пяти человек"],
+["bir günlük çalışma ziyareti","մեկօրյա աշխատանքային այց","phrase","RU: однодневный рабочий визит"],
+["resmi ziyaret","պաշտոնական այց","phrase","RU: официальный визит · Related: bir günlük çalışma ziyareti"],
+["gayriresmi ziyaret","ոչ պաշտոնական այց","phrase","RU: неофициальный визит · Related: resmi ziyaret"],
+["tarihi ziyaret","պատմական այց","phrase","RU: исторический визит"],
+["(üç günlük) Çin ziyareti","(եռօրյա) այց Չինաստան","phrase","RU: (трёхдневный) визит в Китай"],
+["bir gün ara ile yapılan ziyaretler","մեկ օր ընդմիջումով կատարվող այցեր","phrase","RU: визиты, осуществляемые с промежутком в один день"],
+["Türkiye Cumhurbaşkanı'nın Rusya ziyaretinin ilk günü","Թուրքիայի նախագահի՝ Ռուսաստան կատարած այցի առաջին օրը","phrase","RU: первый день визита в Россию президента Турции"],
+["80 yılın ardından // 80 yıl aradan sonra [yapılan] ilk ziyaret","80 տարվա ընդմիջումից հետո առաջին այցը","phrase","RU: первый визит после 80-летнего перерыва"],
+["-I öngörmek","նախատեսել","verb","RU: предусматривать"],
+["anlaşma","համաձայնագիր, պայմանագիր","noun","RU: соглашение, договор"],
+["anlaşmada ayrı bir madde olarak yer almak","համաձայնագրում առանձին կետով ընդգրկվել","verb phrase","RU: быть включённым в соглашение отдельным пунктом · Related: anlaşma"],
+["işbirliği / elbirliği","համագործակցություն, փոխգործակցություն","noun","RU: сотрудничество, взаимодействие"],
+["iki taraflı işbirliği","երկկողմ համագործակցություն","phrase","RU: двустороннее сотрудничество · Related: işbirliği"],
+["çok boyutlu işbirliği","բազմակողմ համագործակցություն","phrase","RU: многостороннее сотрудничество · Related: işbirliği"],
+["barış, dostluk, işbirliği pekiştirmek / sağlamlaştırmak","խաղաղությունը, բարեկամությունը, համագործակցությունն ամրապնդել","verb phrase","RU: укреплять мир, дружбу, сотрудничество"],
+["işbirliğini öngören protokollerin imza törenine katılmak","համագործակցություն նախատեսող արձանագրությունների ստորագրման արարողությանը մասնակցել","verb phrase","RU: участвовать в церемонии подписания протоколов о сотрудничестве"],
+["(yüksek misafiri / konuğu) ağırlamak / kabul etmek","(բարձրաստիճան հյուրին) ընդունել, հյուրընկալել","verb phrase","RU: принимать (высокого гостя)"],
+["-nIn ricası üzerine kabul etmek","ինչ-որ մեկի խնդրանքով ընդունել","verb phrase","RU: принимать [гостя] по просьбе кого-л. · Related: kabul etmek"],
+["hüsnü kabul (göstermek)","ջերմ ընդունելություն (ցուցաբերել)","phrase","RU: тёплый приём (оказывать) · Related: kabul etmek"],
+["-nIn daveti üzerine // -nIn davetlisi olarak // -nIn davetiyle","ինչ-որ մեկի հրավերով","phrase","RU: по приглашению кого-л."],
+["-DAn -nIn duyduğu memnuniyeti / memnunluğu dile getirmek","ինչ-որ բանից գոհունակություն հայտնել","verb phrase","RU: выражать удовлетворение"]
+];
+const HINTS={sigorta:'Sağlık sigortası, araba sigortası',abone:'Abone olmak',acil:'Acil servis',ev:'Evde oturmak',su:'Bir bardak su',ekmek:'Taze ekmek',kitap:'Kitap okumak',okul:'Okula gitmek',arkadaş:'Yakın arkadaş',güzel:'Güzel bir gün',merhaba:'A common greeting',teşekkürler:'Polite thanks',ödeme:'Ödeme yapmak',sözleşme:'Sözleşme imzalamak'};
+function seed(d){
+  d.seeded=d.seeded||[];
+  if(!d.seeded.includes('hints1')){d.seeded.push('hints1');d.decks.forEach(k=>k.words.forEach(w=>{if(!w.note&&HINTS[w.tr])w.note=HINTS[w.tr]}))}
+  if(!d.seeded.includes('dip1')){d.seeded.push('dip1');const k={id:'dip1',name:'Diplomatic Visits',words:DIP.map(x=>mk(...x))};d.decks.push(k);d.active=k.id}
+  return d;
+}
+/* Validates/migrates any data object (storage or imported backup). Returns null if unusable. */
+function clean(d){
+  if(!d||!Array.isArray(d.decks))return null;
+  const decks=d.decks.filter(x=>x&&Array.isArray(x.words)).map(x=>({id:String(x.id||uid()),name:String(x.name||'Deck'),words:x.words.filter(w=>w&&w.tr&&w.hy).map(w=>({id:String(w.id||uid()),tr:String(w.tr),hy:String(w.hy),pos:String(w.pos||''),note:String(w.note||''),my:String(w.my||''),box:Math.max(0,Math.min(5,+w.box||0)),due:String(w.due||''),st:['new','unk','known'].includes(w.st)?w.st:({unknown:'unk',known:'known'}[w.status]||'new')}))}));
+  return decks.length?{active:decks.some(x=>x.id===d.active)?d.active:decks[0].id,decks,log:(d.log&&typeof d.log==='object')?d.log:{},students:(d.students&&typeof d.students==='object')?d.students:{},seeded:Array.isArray(d.seeded)?d.seeded:[]}:null;
+}
+function load(){
+  for(const k of [KEY,OLD]){try{const d=clean(JSON.parse(localStorage.getItem(k)));if(d)return seed(d)}catch(e){}}
+  const id=uid();return seed({active:id,decks:[{id,name:'Starter Deck',words:SAMPLE.map(a=>mk(...a))}],log:{},students:{},seeded:[]});
+}
+let S=load();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Could not save: storage is full or blocked')}};
+save();
+const deck=()=>S.decks.find(d=>d.id===S.active)||S.decks[0];
+const byId=id=>deck().words.find(w=>w.id===id);
+const cnt=ws=>ws.reduce((c,w)=>(c[w.st]++,c),{new:0,unk:0,known:0});
+
+/* ============ Shared state & helpers ============ */
+const G={mode:'flash',dir:'tr-hy',prio:false};
+const MODES=[['flash','Flashcards'],['review','Daily review'],['mc','Multiple choice'],['type','Type it'],['dict','Dictation'],['match','Match'],['weak','Weak drill']];
+const ST={new:['Unstudied','b-n'],unk:['Weak','b-r'],known:['Mastered','b-g']};
+const qa=(w,d)=>d==='hy-tr'?{q:w.hy,a:w.tr,ql:'Armenian',al:'Turkish',qk:'hy',ak:'tr'}:{q:w.tr,a:w.hy,ql:'Turkish',al:'Armenian',qk:'tr',ak:'hy'};
+const rdir=d=>d==='mix'?rand(['tr-hy','hy-tr']):d;
+const fdir=w=>G.dir==='mix'?(hash(w.id)&1?'hy-tr':'tr-hy'):G.dir; // stable per word in flip modes
+const bd=(t,c)=>`<span class="bd ${c}">${esc(t)}</span>`;
+const stBd=w=>bd(...ST[w.st]);
+function dirBar(){return[['tr-hy','Turkish → Armenian'],['hy-tr','Armenian → Turkish'],['mix','Mixed']].map(([v,t])=>`<button class="tab ${G.dir===v?'on':''}" onclick="setDir('${v}')">${t}</button>`).join('')+`<button class="tab" onclick="listen()">♪ Listen (L)</button>`}
+function setDir(v){G.dir=v;M.q=null;Y.q=null;F.flip=false;W.flip=false;render()}
+function resetModes(){M.q=null;Y.q=null;P=null;W.init=false;R.init=false;F.flip=false;F.i=0}
+function switchDeck(id){S.active=id;save();resetModes();render()}
+function setMode(m){G.mode=m;if(m==='weak')W.init=false;if(m==='review')R.init=false;if(m==='type'||m==='dict')Y.q=null;render()}
+function statsHtml(){
+  const d=deck(),c=cnt(d.words),n=d.words.length,p=k=>n?c[k]/n*100:0,st=streak();
+  return`<div class="head"><div class="row" style="margin:0"><h2>${esc(d.name)}</h2><span class="sp"></span><span class="small mut">Today ${todayN()} / ${GOAL}${st?` · ${st}-day streak`:''}</span></div>
+  <div class="bar"><i style="width:${p('known')}%;background:var(--ok)"></i><i style="width:${p('unk')}%;background:var(--no)"></i></div>
+  <div class="small mut">${n} words · ${c.known} mastered · ${c.unk} weak · ${c.new} unstudied</div></div>`;
+}
+const needWords=n=>`<div class="card center mut" style="margin-top:16px;padding:40px"><p style="margin:0 0 12px">This mode needs at least ${n} words in the deck.</p><button class="btn p" onclick="openMgr('words')">Add words</button></div>`;
+
+/* ============ Render root ============ */
+function render(){
+  $('#decksel').innerHTML=S.decks.map(d=>`<option value="${d.id}" ${d.id===S.active?'selected':''}>${esc(d.name)} (${d.words.length})</option>`).join('');
+  $('#tabs').innerHTML=MODES.map(([k,t])=>`<button class="tab ${G.mode===k&&!T.on?'on':''}" onclick="setMode('${k}')">${t}</button>`).join('');
+  $('#r-student').classList.toggle('on',!T.on);$('#r-teacher').classList.toggle('on',T.on);$('#tabs').classList.toggle('hidden',T.on);
+  document.body.classList.toggle('hide-t',T.on&&T.stage==='run');
+  (T.on?rTeach:{flash:rFlash,review:rReview,mc:rMC,type:rType,dict:rType,match:rMatch,weak:rWeak}[G.mode])();
+}
+
+/* ============ 1. Flashcards ============ */
+const F={f:'all',sh:false,seed:'a',i:0,flip:false};
+const fview=()=>{let v=deck().words.filter(w=>F.f==='all'||w.st===F.f);if(F.sh)v=v.slice().sort((a,b)=>hash(a.id+F.seed)-hash(b.id+F.seed));return v};
+function rFlash(){
+  const v=fview();F.i=Math.max(0,Math.min(F.i,v.length-1));const w=v[F.i];
+  let h=statsHtml()+`<div class="row">${dirBar()}<span class="sp"></span>
+   <select class="inp sm" aria-label="Filter" onchange="F.f=this.value;F.i=0;F.flip=false;render()">${[['all','All words'],['unk','Weak only'],['known','Mastered'],['new','Unstudied']].map(([k,t])=>`<option value="${k}" ${F.f===k?'selected':''}>${t}</option>`).join('')}</select>
+   <button class="tab ${F.sh?'on':''}" onclick="F.sh=!F.sh;F.seed=uid();F.i=0;F.flip=false;render()">Shuffle</button></div>`;
+  if(!w)h+=`<div class="card center mut" style="padding:50px">${deck().words.length?'No words match this filter.':'This deck is empty. Add words from “Words &amp; Decks”.'}</div>`;
+  else{const a=qa(w,fdir(w));
+   h+=`<div class="scene" onclick="flip()"><div class="inner ${F.flip?'flipped':''}">
+    <div class="face card"><div class="row" style="margin:0"><b class="mut">#${F.i+1} of ${v.length}</b>${bd(a.ql,'b-i')}${w.pos?bd(w.pos,'b-n'):''}<span class="sp"></span>${stBd(w)}</div>
+     <div class="mid"><div class="big-t">${L(a.q,a.qk)}</div></div><div class="center mut small">Click the card or press Space to flip</div></div>
+    <div class="face back card"><div class="row" style="margin:0"><b class="mut">#${F.i+1}</b>${bd(a.al,'b-i')}<span class="sp"></span>${stBd(w)}</div>
+     <div class="mid"><div class="big-t">${L(a.a,a.ak)}</div>${w.note?`<div class="mut">${esc(w.note)}</div>`:''}</div></div></div></div>
+   <div class="grid g4" style="margin-top:14px"><button class="btn" onclick="nav(-1)">← Previous</button><button class="btn no" onclick="mark('unk')">I don't know (1)</button><button class="btn ok" onclick="mark('known')">I know (2)</button><button class="btn" onclick="nav(1)">Next →</button></div>
+   <label class="small mut" style="display:block;margin:16px 0 4px" for="mynote">My study notes</label>
+   <textarea id="mynote" class="inp" rows="2" placeholder="Mnemonics, examples, anything you want to remember…" oninput="byId('${w.id}').my=this.value;save()">${esc(w.my)}</textarea>
+   <p class="small mut center">Space flip · ← → navigate · 1 don't know · 2 know</p>`}
+  $('#main').innerHTML=h;
+}
+function flip(){const o=G.mode==='weak'?W:G.mode==='review'?R:F;if(G.mode==='flash'&&!fview().length)return;o.flip=!o.flip;const i=$('.inner');i&&i.classList.toggle('flipped',o.flip)}
+function nav(d){const n=fview().length;if(!n)return;F.i=(F.i+d+n)%n;F.flip=false;render()}
+function mark(s){const w=fview()[F.i];if(!w)return;w.st=s;srs(w,s==='known');save();F.flip=false;const n=fview();F.i=n.includes(w)?Math.min(F.i+1,n.length-1):Math.min(F.i,n.length-1);render()}
+
+/* ============ 2. Multiple choice ============ */
+const M={q:null,done:false,pick:null,sc:{c:0,t:0},last:null};
+const optsRow=()=>`<div class="row">${dirBar()}<span class="sp"></span><label class="small mut"><input type="checkbox" ${G.prio?'checked':''} onchange="G.prio=this.checked;this.blur()"> Prioritize weak words</label></div>`;
+function pickWord(){const ws=deck().words,u=ws.filter(w=>w.st==='unk');let p=G.prio&&u.length?u:ws;if(p.length>1)p=p.filter(w=>w.id!==M.last);return rand(p)}
+function mcNext(){
+  const ws=deck().words;if(ws.length<2){M.q=null;return}
+  const w=pickWord(),d=rdir(G.dir);M.last=w.id;
+  const o=shuffle(ws.filter(x=>x.id!==w.id&&qa(x,d).a!==qa(w,d).a)).slice(0,3);
+  M.q={w,d,opts:shuffle([w,...o])};M.done=false;M.pick=null;
+}
+function rMC(){
+  let h=statsHtml()+optsRow();
+  if(deck().words.length<2){$('#main').innerHTML=h+needWords(2);return}
+  if(!M.q||!deck().words.includes(M.q.w))mcNext();
+  const{w,d,opts}=M.q,a=qa(w,d);
+  h+=`<div class="card"><div class="row" style="margin:0">${bd(a.ql+' → '+a.al,'b-i')}${stBd(w)}<span class="sp"></span><b>Score ${M.sc.c} / ${M.sc.t}</b></div>
+   <div class="center big-t" style="padding:26px 0">${L(a.q,a.qk)}</div>
+   <div class="grid g2">${opts.map((o,i)=>`<button class="btn opt ${M.done?(o.id===w.id?'right':(o.id===M.pick?'wrong':'')):''}" ${M.done?'disabled style="opacity:1"':''} onclick="mcAns('${o.id}')"><span class="mut" style="margin-right:8px">${i+1}</span>${L(qa(o,d).a,a.ak)}</button>`).join('')}</div>
+   ${M.done?`<div class="note ${M.pick===w.id?'ok':'no'}"><b>${M.pick===w.id?'Correct!':'Not quite.'}</b> ${L(w.tr,'tr')} = ${L(w.hy,'hy')}${w.pos?` (${esc(w.pos)})`:''}${w.note?`<div class="small" style="margin-top:4px">${esc(w.note)}</div>`:''}<div class="small" style="margin-top:4px">Marked as ${M.pick===w.id?'Mastered':'Weak'}.</div></div>
+    <div class="row" style="justify-content:flex-end"><button class="btn p" onclick="mcNext();render()">Next question (Enter)</button></div>`:''}</div>
+   <p class="small mut center">1–4 choose · Enter next</p>`;
+  $('#main').innerHTML=h;
+}
+function mcAns(id){if(M.done)return;const ok=id===M.q.w.id;M.done=true;M.pick=id;M.q.w.st=ok?'known':'unk';srs(M.q.w,ok);M.sc.t++;if(ok)M.sc.c++;save();render()}
+
+/* ============ 3. Type / recall ============ */
+const Y={q:null,done:false,ok:false,val:'',exact:true,sc:{c:0,t:0},last:null};
+function yNext(){
+  const ws=deck().words;if(!ws.length){Y.q=null;return}
+  const u=ws.filter(w=>w.st==='unk');let p=G.prio&&u.length?u:ws;if(p.length>1)p=p.filter(w=>w.id!==Y.last);
+  const w=rand(p);Y.last=w.id;Y.q={w,d:G.mode==='dict'?'hy-tr':rdir(G.dir)};Y.say=true;Y.done=false;Y.val='';Y.ok=false;
+}
+function rType(){
+  let h=statsHtml()+(G.mode==='dict'?'':optsRow());
+  if(!deck().words.length){$('#main').innerHTML=h+needWords(1);return}
+  if(!Y.q||!deck().words.includes(Y.q.w))yNext();
+  const{w,d}=Y.q,a=qa(w,d);
+  h+=`<div class="card"><div class="row" style="margin:0">${bd(G.mode==='dict'?'Listen and type the Turkish word':a.ql+' → '+a.al,'b-i')}${G.mode==='dict'?'':(w.pos?bd(w.pos,'b-n'):'')}<span class="sp"></span><b>Score ${Y.sc.c} / ${Y.sc.t}</b></div>
+   <div class="center big-t" style="padding:26px 0">${G.mode==='dict'?'<button class="btn p big" onclick="listen()">♪ Listen again</button>':L(a.q,a.qk)}</div>
+   <div class="row" style="flex-wrap:nowrap"><input id="yin" class="inp" style="font-size:18px" autocomplete="off" lang="${a.ak}" placeholder="${G.mode==='dict'?'Type what you hear…':`Type the ${a.al} translation…`}" value="${esc(Y.val)}" ${Y.done?'disabled':''}>
+   ${Y.done?'':`<button class="btn p" onclick="yCheck($('#yin').value)">Check</button><button class="btn" onclick="yReveal()">Reveal</button>`}</div>
+   ${Y.done?`<div class="note ${Y.ok?'ok':'no'}"><b>${Y.ok?(Y.exact?'Correct!':'Correct (accents ignored)'):'Not this time.'}</b> The exact answer is <b>${L(a.a,a.ak)}</b>${G.mode==='dict'?` (${L(w.hy,'hy')})`:''}${w.note?`<div class="small" style="margin-top:4px">${esc(w.note)}</div>`:''}<div class="small" style="margin-top:4px">Marked as ${Y.ok?'Mastered':'Weak'}.</div></div>
+   <div class="row" style="justify-content:flex-end"><button class="btn p" onclick="yNext();render()">Next question (Enter)</button></div>`:''}</div>
+   <p class="small mut center">Enter check / next · case, accents and alternative meanings (comma separated) are accepted</p>`;
+  $('#main').innerHTML=h;if(!Y.done)setTimeout(()=>{const i=$('#yin');i&&i.focus()},20);if(G.mode==='dict'&&Y.say&&!Y.done){Y.say=false;setTimeout(listen,200)}
+}
+function yCheck(val){
+  if(Y.done)return;if(!val.trim())return toast('Type an answer first');
+  const a=qa(Y.q.w,Y.q.d).a,vs=variants(a);
+  Y.ok=vs.some(v=>nm(v)===nm(val));Y.exact=vs.some(v=>v.toLocaleLowerCase('tr')===val.trim().toLocaleLowerCase('tr'));
+  yEnd(val);
+}
+function yReveal(){if(Y.done)return;Y.ok=false;yEnd($('#yin').value)}
+function yEnd(val){Y.done=true;Y.val=val;Y.q.w.st=Y.ok?'known':'unk';srs(Y.q.w,Y.ok);Y.sc.t++;if(Y.ok)Y.sc.c++;save();render()}
+
+/* ============ 4. Match / pairs ============ */
+let P=null;
+function pNew(){
+  const ws=shuffle(deck().words).slice(0,6);if(ws.length<2){P=null;return}
+  P={n:ws.length,tiles:shuffle(ws.flatMap(w=>[{k:w.id+'t',id:w.id,x:w.tr,l:'tr'},{k:w.id+'h',id:w.id,x:w.hy,l:'hy'}])),sel:null,done:[],bad:null,miss:0,t0:Date.now(),end:null};
+}
+function rMatch(){
+  let h=statsHtml();
+  if(deck().words.length<2){$('#main').innerHTML=h+needWords(2);return}
+  if(!P)pNew();
+  h+=`<div class="row"><b>Pairs ${P.done.length} / ${P.n}</b><span class="mut">Mistakes: ${P.miss}</span>${P.end?`<span class="mut">Time: ${Math.round((P.end-P.t0)/1000)}s</span>`:''}<span class="sp"></span><button class="btn" onclick="pNew();render()">${P.end?'New round':'Reshuffle'}</button></div>
+   <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">${P.tiles.map(t=>`<button class="tile ${P.done.includes(t.id)?'done':P.bad&&P.bad.includes(t.k)?'bad':P.sel===t.k?'sel':''}" onclick="pPick('${t.k}')" ${P.done.includes(t.id)?'disabled':''}>${L(t.x,t.l)}</button>`).join('')}</div>
+   ${P.end?`<div class="note ok center"><b>Round complete!</b> ${P.miss?`${P.miss} mistake${P.miss>1?'s':''}.`:'No mistakes.'}</div>`:'<p class="small mut center">Click a Turkish word, then its Armenian meaning.</p>'}`;
+  $('#main').innerHTML=h;
+}
+function pPick(k){
+  if(!P||P.end||P.bad)return;const t=P.tiles.find(x=>x.k===k);if(!t||P.done.includes(t.id)||P.sel===k)return;
+  if(!P.sel){P.sel=k;return render()}
+  const s=P.tiles.find(x=>x.k===P.sel);
+  if(s.id===t.id&&s.l!==t.l){P.done.push(t.id);P.sel=null;if(P.done.length===P.n)P.end=Date.now();render()}
+  else{P.miss++;P.bad=[P.sel,k];P.sel=null;render();setTimeout(()=>{if(P){P.bad=null;if(G.mode==='match'&&!T.on)render()}},600)}
+}
+
+/* ============ Spaced repetition, daily goal, listening ============ */
+const GOAL=10,INT=[0,1,3,7,14,30]; // review gaps in days per Leitner box
+const fmt=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>fmt(new Date());
+const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return fmt(d)};
+const todayN=()=>S.log[today()]||0;
+function streak(){let n=0,d=new Date();if(!S.log[fmt(d)])d.setDate(d.getDate()-1);while(S.log[fmt(d)]){n++;d.setDate(d.getDate()-1)}return n}
+/* Called whenever an answer is graded in any student mode: moves the word between boxes and logs today's practice */
+function srs(w,ok){w.box=ok?Math.min((w.box||0)+1,5):0;w.due=ok?addDays(INT[w.box]):today();const k=today();S.log[k]=(S.log[k]||0)+1}
+function speak(k,t){
+  if(!('speechSynthesis' in window))return toast('Speech is not supported in this browser');
+  const u=new SpeechSynthesisUtterance(t);u.lang=k==='hy'?'hy-AM':'tr-TR';u.rate=.85;
+  const vs=speechSynthesis.getVoices();if(vs.length&&!vs.some(v=>v.lang.toLowerCase().startsWith(k)))toast('No '+(k==='hy'?'Armenian':'Turkish')+' voice is installed on this device');
+  speechSynthesis.cancel();speechSynthesis.speak(u);
+}
+function curQ(){
+  if(T.on)return T.stage==='run'&&T.q[0]?{w:byId(T.q[0].id),d:T.q[0].d}:null;
+  const m=G.mode,wd=id=>{const w=byId(id);return w&&{w,d:fdir(w)}};
+  if(m==='flash'){const w=fview()[F.i];return w&&{w,d:fdir(w),flip:F.flip}}
+  if(m==='weak'){const c=wd(W.q[0]);return c&&{...c,flip:W.flip}}
+  if(m==='review'){const c=wd(R.q[0]);return c&&{...c,flip:R.flip}}
+  if(m==='mc')return M.q&&{w:M.q.w,d:M.q.d};
+  if(m==='type')return Y.q&&{w:Y.q.w,d:Y.q.d};
+  if(m==='dict')return Y.q&&{w:Y.q.w,d:'tr-hy'};
+  return null;
+}
+function listen(){const c=curQ();if(!c)return;const a=qa(c.w,c.d);c.flip?speak(a.ak,a.a):speak(a.qk,a.q)}
+
+/* ============ Daily review (spaced repetition) ============ */
+const R={q:[],flip:false,init:false,total:0};
+function rvBuild(){const ws=deck().words,t=today();R.q=shuffle([...ws.filter(w=>w.due&&w.due<=t),...ws.filter(w=>!w.due).slice(0,10)]).map(w=>w.id);R.total=R.q.length;R.flip=false;R.init=true}
+function rReview(){
+  if(!R.init)rvBuild();
+  const w=byId(R.q[0]);
+  let h=statsHtml()+`<div class="row">${dirBar()}<span class="sp"></span><span class="small mut">Remembered words return after 1, 3, 7, 14, then 30 days.</span></div>`;
+  if(!w){const nx=deck().words.filter(x=>x.due>today()).map(x=>x.due).sort()[0];
+   h+=`<div class="card center" style="padding:50px"><div class="big-t" style="font-size:2rem">${R.total?'Review complete':'Nothing due today'}</div><p class="mut">${nx?'Next review: '+nx+'.':'Study words in any mode and they will be scheduled here.'}</p></div>`}
+  else{const a=qa(w,fdir(w));
+   h+=`<div class="scene" onclick="flip()"><div class="inner ${R.flip?'flipped':''}">
+    <div class="face card"><div class="row" style="margin:0">${bd(R.q.length+' left today','b-i')}${w.pos?bd(w.pos,'b-n'):''}</div><div class="mid"><div class="big-t">${L(a.q,a.qk)}</div></div><div class="center mut small">Click the card or press Space to flip</div></div>
+    <div class="face back card"><div class="mid"><div class="big-t">${L(a.a,a.ak)}</div>${w.note?`<div class="mut">${esc(w.note)}</div>`:''}${w.my?`<div class="small mut">My note: ${esc(w.my)}</div>`:''}</div></div></div></div>
+   <div class="grid g2" style="margin-top:14px"><button class="btn no" onclick="rvAns(false)">Forgot (1)</button><button class="btn ok" onclick="rvAns(true)">Remembered (2)</button></div>
+   <p class="small mut center">Space flip · 1 forgot · 2 remembered</p>`}
+  $('#main').innerHTML=h;
+}
+function rvAns(ok){const id=R.q.shift();if(id===undefined)return;const w=byId(id);if(w){srs(w,ok);w.st=ok?(w.box>=2?'known':w.st):'unk'}save();if(!ok)R.q.push(id);R.flip=false;render()}
+
+/* ============ 5. Weak drill ============ */
+const W={q:[],flip:false,init:false,total:0};
+function wBuild(){W.q=shuffle(deck().words.filter(w=>w.st==='unk')).map(w=>w.id);W.total=W.q.length;W.flip=false;W.init=true}
+function rWeak(){
+  if(!W.init)wBuild();
+  const w=byId(W.q[0]),nUnk=deck().words.filter(x=>x.st==='unk').length;
+  let h=statsHtml()+`<div class="row">${dirBar()}<span class="sp"></span><button class="btn" ${nUnk?'':'disabled'} onclick="deckFromWeak()">Create deck from weak words</button><button class="btn" onclick="wBuild();render()">Restart drill</button></div>`;
+  if(!w)h+=`<div class="card center" style="padding:50px"><div class="big-t" style="font-size:2rem">${W.total?'Drill complete!':'No weak words yet'}</div><p class="mut">${W.total?'Every weak word in this drill is now mastered.':'Words you mark “I don\'t know” or miss in quizzes and Teach Mode show up here.'}</p></div>`;
+  else{const a=qa(w,fdir(w));
+   h+=`<div class="scene" onclick="flip()"><div class="inner ${W.flip?'flipped':''}">
+    <div class="face card"><div class="row" style="margin:0">${bd(W.q.length+' left','b-r')}${bd(a.ql,'b-i')}${w.pos?bd(w.pos,'b-n'):''}</div><div class="mid"><div class="big-t">${L(a.q,a.qk)}</div></div><div class="center mut small">Click the card or press Space to flip</div></div>
+    <div class="face back card"><div class="row" style="margin:0">${bd(a.al,'b-i')}</div><div class="mid"><div class="big-t">${L(a.a,a.ak)}</div>${w.note?`<div class="mut">${esc(w.note)}</div>`:''}${w.my?`<div class="small mut">My note: ${esc(w.my)}</div>`:''}</div></div></div></div>
+   <div class="grid g2" style="margin-top:14px"><button class="btn no" onclick="wAns(false)">Still don't know (1)</button><button class="btn ok" onclick="wAns(true)">I know it now (2)</button></div>
+   <p class="small mut center">Space flip · 1 still weak (goes to the back of the queue) · 2 mastered</p>`}
+  $('#main').innerHTML=h;
+}
+function wAns(ok){const id=W.q.shift();if(id===undefined)return;const w=byId(id);if(w){srs(w,ok);if(ok)w.st='known'}save();if(!ok)W.q.push(id);W.flip=false;render()}
+function deckFromWeak(){newDeckFrom(deck().words.filter(w=>w.st==='unk'),deck().name+' – review')}
+function newDeckFrom(ws,name){
+  if(!ws.length)return toast('Nothing to copy');
+  const d={id:uid(),name,words:ws.map(w=>({...w,id:uid(),st:'new',box:0,due:''}))};S.decks.push(d);S.active=d.id;save();resetModes();render();toast(`Created “${name}” with ${ws.length} words`);
+}
+
+/* ============ Teach Mode ============ */
+const T={on:false,stage:'setup',name:'',dir:'tr-hy',src:'deck',n:'10',timer:'0',q:[],res:[],skips:0,total:0,rev:false,hint:0,acc:null,conf:null,t0:0,t1:0,left:0,iv:null,deckName:''};
+function setRole(r){$('#gate').classList.add('hidden');const t=r==='teacher';if(t===T.on)return render();T.on=t;clearInterval(T.iv);if(t&&T.stage==='run')tTimer();render()}
+function rTeach(){
+  const el=$('#main');
+  if(T.stage==='setup'){
+    const o=(arr,cur)=>arr.map(([v,t])=>`<option value="${v}" ${cur===v?'selected':''}>${t}</option>`).join('');
+    el.innerHTML=`<div class="card"><h2>Teach Mode</h2><p class="mut" style="margin-top:2px">Quiz a student out loud and grade each answer with one tap.</p>
+     <div class="grid g2" style="margin-top:14px">
+      <div><label class="small mut" for="t1">Student name</label><input id="t1" class="inp" list="stnames" value="${esc(T.name)}" oninput="T.name=this.value;$('#stp').innerHTML=studentStats(sname())"><datalist id="stnames">${Object.keys(S.students||{}).map(n=>`<option value="${esc(n)}">`).join('')}</datalist></div>
+      <div><label class="small mut" for="t2">Direction</label><select id="t2" class="inp" onchange="T.dir=this.value">${o([['tr-hy','Turkish → Armenian'],['hy-tr','Armenian → Turkish'],['mix','Mixed']],T.dir)}</select></div>
+      <div><label class="small mut" for="t3">Questions from</label><select id="t3" class="inp" onchange="T.src=this.value">${o([['deck','Current deck: '+deck().name],['weak','Weak / missed words only']],T.src)}</select></div>
+      <div><label class="small mut" for="t4">Number of questions</label><select id="t4" class="inp" onchange="T.n=this.value">${o([['5','5'],['10','10'],['20','20'],['all','All']],T.n)}</select></div>
+      <div><label class="small mut" for="t5">Rapid-fire timer</label><select id="t5" class="inp" onchange="T.timer=this.value">${o([['0','Off'],['5','5 seconds'],['10','10 seconds'],['20','20 seconds'],['30','30 seconds']],T.timer)}</select></div></div>
+     <div class="row" style="justify-content:flex-end;margin-bottom:0"><button class="btn p big" onclick="tStart()">Start session</button></div></div><div id="stp">${studentStats(sname())}</div>`;return;
+  }
+  if(T.stage==='run'){
+    const it=T.q[0],w=byId(it.id),a=qa(w,it.d),pass=T.res.filter(r=>r.ok).length;
+    el.innerHTML=`<div class="row"><b>${esc(T.name||'Student')}</b><span class="mut">Question ${T.res.length+1} of ${T.total}</span><span class="sp"></span><span style="color:var(--ok)">✓ ${pass}</span><span style="color:var(--no)">✗ ${T.res.length-pass}</span>${+T.timer?`<span id="tmr" class="${T.left===0?'late':''}">${T.left}s</span>`:''}<button class="btn" onclick="tEnd()">End &amp; summary</button></div>
+     <div class="bar"><i style="width:${T.res.length/T.total*100}%;background:var(--ac)"></i></div>
+     <div class="card center"><div class="mut small">${a.ql} → ${a.al}</div><div class="big-t" style="font-size:clamp(3rem,11vw,6.5rem);padding:26px 0">${L(a.q,a.qk)}</div>
+      <div class="ans ${T.rev?'':'hid'}">${T.rev?`<div style="font-size:clamp(1.8rem,6vw,2.8rem);font-weight:700">${L(a.a,a.ak)}</div>`:'Answer hidden'}
+       ${T.hint?hintHtml(w,a):''}</div>
+      <div class="row" style="justify-content:center;margin-top:0"><button class="btn" onclick="listen()">♪ Listen (L)</button><button class="btn" onclick="T.rev=!T.rev;render()">${T.rev?'Hide':'Reveal'} answer (Space)</button><button class="btn" onclick="tHint()">${['Show hint','More hint','Hide hint'][T.hint||0]} (H)</button></div></div>
+     <div class="card" style="margin-top:14px;padding:14px 18px"><div class="row" style="margin:0 0 10px"><span class="small mut" style="min-width:140px">Accuracy 1–10 (↑ ↓)</span>${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button class="btn sm ${T.acc===n?'on':''}" onclick="T.acc=${n};render()">${n}</button>`).join('')}</div>
+      <div class="row" style="margin:0"><span class="small mut" style="min-width:140px">Confidence (← →)</span>${['Low','Medium','High'].map((x,i)=>`<button class="btn sm ${T.conf===i+1?'on':''}" style="padding:3px 14px" onclick="T.conf=${i+1};render()">${x}</button>`).join('')}</div></div>
+     <div class="grid g3 keep" style="margin-top:14px"><button class="btn no big" onclick="tGrade(false)">Needs work (1 / X)</button><button class="btn ok big" onclick="tGrade(true)">Correct (2 / C)</button><button class="btn wn big" onclick="tSkip()">Skip, repeat later (3 / S)</button></div>`;return;
+  }
+  const pass=T.res.filter(r=>r.ok).length,tot=T.res.length,pct=tot?Math.round(pass/tot*100):0,miss=T.res.filter(r=>!r.ok),secs=Math.round((T.t1-T.t0)/1000);
+  el.innerHTML=`<div class="card center"><div class="mut">${esc(T.name||'Student')} · ${esc(T.deckName)}</div><div class="big-t" style="font-size:4rem;color:${pct>=70?'var(--ok)':'var(--no)'}">${pass} / ${tot}</div><div class="mut">${pct}% accuracy · ${Math.floor(secs/60)}m ${secs%60}s${T.skips?` · ${T.skips} skipped`:''}${T.q.length?` · ${T.q.length} unanswered`:''}</div></div>
+   ${sumStats()}<div class="card" style="margin-top:14px"><b>Missed words (${miss.length})</b>${miss.length?`<table style="margin-top:8px">${miss.map(r=>{const w=r.w;return`<tr><td>${L(w.tr,'tr')}</td><td>${L(w.hy,'hy')}</td></tr>`}).join('')}</table>`:'<p style="color:var(--ok);margin:6px 0 0">Perfect score. No missed words.</p>'}</div>
+   <div class="row" style="justify-content:flex-end"><button class="btn" onclick="T.stage='setup';render()">New session</button><button class="btn" ${miss.length?'':'disabled'} onclick="tCopyMissed()">Copy missed words</button><button class="btn" ${miss.length?'':'disabled'} onclick="tRetry()">Re-test missed</button><button class="btn" ${miss.length?'':'disabled'} onclick="tSend()">Send to weak queue</button><button class="btn" ${miss.length?'':'disabled'} onclick="newDeckFrom(T.res.filter(r=>!r.ok).map(r=>r.w),'Missed – '+(T.name||'Student'))">Make review deck</button><button class="btn p" onclick="tCopyReport()">Copy report</button></div>`;
+}
+function tStart(){
+  const ws=deck().words,pool=shuffle(T.src==='weak'?ws.filter(w=>w.st==='unk'):ws);
+  if(!pool.length)return toast(T.src==='weak'?'No weak words in this deck yet':'This deck has no words');
+  T.deckName=deck().name+(T.src==='weak'?' (weak words)':'');
+  tBegin(pool.slice(0,T.n==='all'?pool.length:+T.n).map(w=>({id:w.id,d:rdir(T.dir)})));
+}
+function tBegin(items){T.q=items;T.total=items.length;T.res=[];T.skips=0;T.rev=false;T.hint=0;T.acc=null;T.conf=null;T.t0=Date.now();T.stage='run';tTimer();render()}
+function tTimer(){clearInterval(T.iv);T.iv=null;if(+T.timer>0){T.left=+T.timer;T.iv=setInterval(()=>{T.left=Math.max(0,T.left-1);const e=$('#tmr');if(e){e.textContent=T.left+'s';e.classList.toggle('late',T.left===0)}},1000)}}
+function tGrade(ok){
+  if(!T.on||T.stage!=='run')return;
+  const it=T.q.shift();T.res.push({w:byId(it.id),ok,d:it.d,acc:T.acc,conf:T.conf});T.rev=false;T.hint=0;T.acc=null;T.conf=null;
+  if(!T.q.length)return tEnd();tTimer();render();
+}
+function tSkip(){if(T.q.length<2)return toast('This is the last question');T.q.push(T.q.shift());T.skips++;T.rev=false;T.hint=0;T.acc=null;T.conf=null;tTimer();render()}
+function tEnd(){clearInterval(T.iv);T.t1=Date.now();T.stage='done';tSave();render()}
+function tHint(){T.hint=((T.hint||0)+1)%3;render()}
+function tAcc(d){T.acc=Math.max(1,Math.min(10,(T.acc||6)+d));render()}
+function tConf(d){T.conf=Math.max(1,Math.min(3,(T.conf||2)+d));render()}
+/* Hint level 1: letter clue for the expected answer. Level 2 adds part of speech and the saved note (e.g. the Russian original). */
+function hintHtml(w,a){
+  const ws=a.a.split(/\s+/),ch=[...a.a];
+  const pat=ws.length>1?ws.map(x=>[...x][0]+'…').join(' ')+' · '+ws.length+' words':[ch[0],...ch.slice(1).map(()=>'_')].join(' ')+' · '+ch.length+' letters';
+  return`<div class="small" style="margin-top:8px">Clue: <b>${esc(pat)}</b>${T.hint>1?`<div class="mut" style="margin-top:4px">${w.pos?esc(w.pos)+' · ':''}${w.note?esc(w.note):'No note saved for this word.'}</div>`:''}</div>`;
+}
+const sname=()=>(T.name||'').trim()||'Student';
+const avgOf=(rs,k)=>{const v=rs.map(r=>r[k]).filter(x=>x!=null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null};
+const confLabel=x=>x==null?'–':(x<1.67?'Low':x<2.34?'Medium':'High');
+/* Saves one finished session into the student's history (kept in the backup JSON). */
+function tSave(){
+  if(!T.res.length)return;
+  const n=sname(),st=S.students[n]||(S.students[n]={sessions:[],words:{}}),rs=T.res;
+  st.sessions.push({t:Date.now(),deck:T.deckName,pass:rs.filter(r=>r.ok).length,total:rs.length,acc:avgOf(rs,'acc'),conf:avgOf(rs,'conf'),oc:rs.filter(r=>r.conf===3&&!r.ok).length,uc:rs.filter(r=>r.conf===1&&r.ok).length,secs:Math.round((Date.now()-T.t0)/1000)});
+  rs.forEach(r=>{const o=st.words[r.w.tr]||(st.words[r.w.tr]={tr:r.w.tr,hy:r.w.hy,n:0,ok:0});o.n++;if(r.ok)o.ok++});
+  save();
+}
+function studentStats(name){
+  const st=(S.students||{})[name];if(!st||!st.sessions.length)return'';
+  const ss=st.sessions,n=ss.length,tp=ss.reduce((a,x)=>a+x.pass,0),tt=ss.reduce((a,x)=>a+x.total,0);
+  const mean=v=>v.length?v.reduce((a,b)=>a+b,0)/v.length:null;
+  const accs=ss.map(x=>x.acc).filter(x=>x!=null),confs=ss.map(x=>x.conf).filter(x=>x!=null);
+  const pcts=ss.map(x=>x.total?Math.round(x.pass/x.total*100):0),last=pcts[n-1],prev=n>1?pcts[n-2]:null;
+  const oc=ss.reduce((a,x)=>a+(x.oc||0),0),uc=ss.reduce((a,x)=>a+(x.uc||0),0);
+  const hard=Object.values(st.words||{}).filter(w=>w.n>w.ok).sort((a,b)=>(b.n-b.ok)/b.n-(a.n-a.ok)/a.n||b.n-a.n).slice(0,5);
+  return`<div class="card" style="margin-top:14px"><b>${esc(name)}: all-time stats</b>
+   <div class="small" style="margin:6px 0">${n} session${n>1?'s':''} · ${tt?Math.round(tp/tt*100):0}% correct overall (${tp}/${tt}) · avg accuracy rating ${accs.length?mean(accs).toFixed(1)+' / 10':'–'} · avg confidence ${confLabel(mean(confs))}</div>
+   <div class="small mut">Recent scores: ${pcts.slice(-6).map(x=>x+'%').join(' → ')}${prev!=null?` (${last>=prev?'▲':'▼'} ${Math.abs(last-prev)} pts vs previous)`:''}</div>
+   <div class="small mut">Confident but wrong: ${oc} · Unsure but right: ${uc}</div>
+   ${hard.length?`<div class="small" style="margin-top:6px">Needs the most practice: ${hard.map(w=>L(w.tr,'tr')+' ('+w.ok+'/'+w.n+')').join(', ')}</div>`:''}</div>`;
+}
+function sumStats(){
+  const a=avgOf(T.res,'acc'),c=avgOf(T.res,'conf');
+  return`<div class="card" style="margin-top:14px"><b>This session</b><div class="small" style="margin:6px 0">Accuracy rating: <b>${a==null?'not rated':a.toFixed(1)+' / 10'}</b> · Confidence: <b>${confLabel(c)}</b>${c==null?'':' ('+c.toFixed(1)+' / 3)'}</div>
+   <table>${T.res.map(r=>`<tr><td>${r.ok?'✓':'✗'}</td><td>${L(r.w.tr,'tr')}</td><td>${L(r.w.hy,'hy')}</td><td class="mut">${r.acc==null?'–':r.acc}/10</td><td class="mut">${confLabel(r.conf)}</td></tr>`).join('')}</table></div>`+studentStats(sname());
+}
+const tMissed=()=>T.res.filter(r=>!r.ok).map(r=>r.w);
+function tSend(){tMissed().forEach(w=>w.st='unk');save();W.init=false;toast(`${tMissed().length} words sent to the weak queue`)}
+function tRetry(){tBegin(shuffle(tMissed()).map(w=>({id:w.id,d:rdir(T.dir)})));T.deckName+=' (re-test)'}
+function tCopyMissed(){copy(tMissed().map(w=>`${w.tr} - ${w.hy}`).join('\n'),'Missed words copied')}
+function tCopyReport(){
+  const tot=T.res.length,pass=T.res.filter(r=>r.ok).length,m=tMissed();
+  copy(`Vocabulary oral exam\nStudent: ${T.name||'Student'}\nDate: ${new Date().toLocaleDateString()}\nDeck: ${T.deckName}\nScore: ${pass} / ${tot} (${tot?Math.round(pass/tot*100):0}%)\nAccuracy rating: ${avgOf(T.res,'acc')==null?'not rated':avgOf(T.res,'acc').toFixed(1)+'/10'} · Confidence: ${confLabel(avgOf(T.res,'conf'))}\n`+(m.length?`\nNeeds work:\n`+m.map(w=>`- ${w.tr} - ${w.hy}`).join('\n'):'\nNo missed words.'),'Report copied');
+}
+
+/* ============ Manager modal: words, bulk, decks, backup ============ */
+let MG='words';
+function openMgr(t){MG=t||MG;$('#modal').classList.add('open');drawMgr()}
+function closeMgr(){$('#modal').classList.remove('open');$('#mbody').innerHTML=''}
+const modalOpen=()=>$('#modal').classList.contains('open');
+function drawMgr(){
+  const tabs=[['words','Words'],['bulk','Bulk paste'],['decks','Decks'],['backup','Backup']];
+  let b='';
+  if(MG==='words')b=`<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr))" onkeydown="if(event.key==='Enter')addOne()">
+    <input id="a1" class="inp" lang="tr" placeholder="Turkish" aria-label="Turkish"><input id="a2" class="inp" lang="hy" placeholder="Armenian" aria-label="Armenian"><input id="a3" class="inp" placeholder="Part of speech" aria-label="Part of speech"><input id="a4" class="inp" placeholder="Note / hint" aria-label="Note"><button class="btn p" onclick="addOne()">Add word</button></div>
+    <input class="inp" style="margin:14px 0 10px" placeholder="Search this deck…" oninput="$('#mlist').innerHTML=rowsHtml(this.value.toLowerCase().trim())" aria-label="Search">
+    <div id="mlist" style="max-height:50vh;overflow:auto">${rowsHtml('')}</div>`;
+  if(MG==='bulk')b=`<p class="mut small" style="margin:0 0 6px">One word per line: <code>turkish - armenian</code>, or separated by a colon, = or tab (an optional third tab column sets the part of speech).</p>
+    <textarea id="bk" class="inp" rows="8" placeholder="sigorta - ապահովագրություն&#10;abone : բաժանորդ" oninput="bulkPrev()"></textarea><div id="bkp" class="small" style="margin:10px 0"></div>
+    <button class="btn p" onclick="bulkAdd()">Add to “${esc(deck().name)}”</button>`;
+  if(MG==='decks')b=S.decks.map(d=>`<div class="drow"><input class="inp" value="${esc(d.name)}" aria-label="Deck name" onchange="rnDeck('${d.id}',this)"><span class="mut small">${d.words.length} words</span><button class="btn" ${d.id===S.active?'disabled':''} onclick="useDeck('${d.id}')">${d.id===S.active?'Active':'Use'}</button><button class="btn no" ${S.decks.length<2?'disabled':''} onclick="delDeck('${d.id}')">Delete</button></div>`).join('')+
+    `<div class="drow" style="margin-top:14px"><input id="nd" class="inp" placeholder="New deck name" onkeydown="if(event.key==='Enter')addDeck()"><button class="btn p" onclick="addDeck()">+ New deck</button></div>
+     <div class="row"><button class="btn" onclick="if(confirm('Reset all progress in “'+deck().name+'”?')){deck().words.forEach(w=>{w.st='new';w.box=0;w.due=''});save();resetModes();render();toast('Progress reset')}">Reset progress (active deck)</button></div>`;
+  if(MG==='backup')b=`<p class="mut small" style="margin:0 0 10px">Decks, words, notes and progress are saved automatically in this browser. Download a backup file to keep them safe.</p>
+    <div class="row"><button class="btn p" onclick="exportJSON()">Download backup (.json)</button><button class="btn" onclick="copy(JSON.stringify(S,null,2),'Backup copied')">Copy JSON</button></div>
+    <label class="small mut" for="imf">Import from file</label><input id="imf" type="file" accept=".json,application/json" class="inp" onchange="readFile(this)">
+    <label class="small mut" style="display:block;margin-top:10px" for="imt">…or paste backup JSON</label><textarea id="imt" class="inp" rows="5"></textarea>
+    <div class="row"><button class="btn no" onclick="importDo(false)">Import &amp; replace everything</button><button class="btn" onclick="importDo(true)">Import as new decks (merge)</button></div>`;
+  $('#mbody').innerHTML=`<div class="row" style="margin-top:0"><h2>Words &amp; Decks</h2><span class="sp"></span><button class="btn" onclick="closeMgr()">Close (Esc)</button></div><div class="row">${tabs.map(([k,t])=>`<button class="tab ${MG===k?'on':''}" onclick="MG='${k}';drawMgr()">${t}</button>`).join('')}</div>${b}`;
+  if(MG==='bulk')bulkPrev();
+}
+const rowsHtml=q=>deck().words.filter(w=>!q||(w.tr+' '+w.hy+' '+w.pos+' '+w.note).toLowerCase().includes(q)).map(w=>`<div class="mrow">${[['tr','Turkish'],['hy','Armenian'],['pos','Part of speech'],['note','Note / hint']].map(([k,p])=>`<input class="inp" lang="${k==='hy'?'hy':'tr'}" value="${esc(w[k])}" placeholder="${p}" aria-label="${p}" onchange="ed('${w.id}','${k}',this)">`).join('')}<button class="btn no" onclick="dw('${w.id}',this)" aria-label="Delete word">✕</button></div>`).join('')||'<p class="mut">No words found.</p>';
+function ed(id,k,el){const w=byId(id),v=el.value.trim();if(!w)return;if((k==='tr'||k==='hy')&&!v){el.value=w[k];return toast('Turkish and Armenian cannot be empty')}w[k]=v;save();render()}
+function dw(id,btn){deck().words=deck().words.filter(w=>w.id!==id);save();resetModes();btn.closest('.mrow').remove();render()}
+function addOne(){
+  const v=['a1','a2','a3','a4'].map(i=>$('#'+i).value.trim());if(!v[0]||!v[1])return toast('Enter both Turkish and Armenian');
+  const n=addWords([{tr:v[0],hy:v[1],pos:v[2],note:v[3]}]);['a1','a2','a3','a4'].forEach(i=>$('#'+i).value='');$('#a1').focus();toast(n?'Word added':'That word already exists');$('#mlist').innerHTML=rowsHtml('');render();
+}
+function addWords(list){
+  const d=deck();let n=0;
+  for(const x of list){if(d.words.some(w=>w.tr.toLocaleLowerCase('tr')===x.tr.toLocaleLowerCase('tr')&&w.hy===x.hy))continue;d.words.push(mk(x.tr,x.hy,x.pos,x.note));n++}
+  save();return n;
+}
+function parseLine(l){
+  l=l.trim();if(!l)return null;let p;
+  if(l.includes('\t'))p=l.split('\t').map(s=>s.trim());
+  else{const m=l.match(/^(.+?)\s+[-–—]\s+(.+)$/)||l.match(/^(.+?)\s*[:=;]\s*(.+)$/)||l.match(/^(.+?)-(.+)$/);p=m?[m[1].trim(),m[2].trim()]:null}
+  return p&&p[0]&&p[1]?{tr:p[0],hy:p[1],pos:p[2]||''}:false;
+}
+function bulkParse(){const r=$('#bk').value.split(/\r?\n/).map(parseLine);return{ok:r.filter(Boolean),bad:r.filter(x=>x===false).length}}
+function bulkPrev(){
+  const{ok,bad}=bulkParse();
+  $('#bkp').innerHTML=`<b>${ok.length}</b> word${ok.length===1?'':'s'} ready${bad?`, <span style="color:var(--no)">${bad} line${bad>1?'s':''} unreadable</span>`:''}`+(ok.length?`<table style="margin-top:6px">${ok.slice(0,6).map(x=>`<tr><td>${L(x.tr,'tr')}</td><td>${L(x.hy,'hy')}</td><td class="mut">${esc(x.pos)}</td></tr>`).join('')}${ok.length>6?`<tr><td class="mut" colspan="3">…and ${ok.length-6} more</td></tr>`:''}</table>`:'');
+}
+function bulkAdd(){const{ok}=bulkParse();if(!ok.length)return toast('Nothing to add yet');const n=addWords(ok);$('#bk').value='';bulkPrev();resetModes();render();toast(`Added ${n} word${n===1?'':'s'}${ok.length-n?` (${ok.length-n} duplicates skipped)`:''}`)}
+function rnDeck(id,el){const d=S.decks.find(x=>x.id===id),v=el.value.trim();if(!d)return;if(!v){el.value=d.name;return toast('Deck name cannot be empty')}d.name=v;save();render()}
+function useDeck(id){switchDeck(id);drawMgr()}
+function addDeck(){const v=$('#nd').value.trim();if(!v)return toast('Enter a deck name');const d={id:uid(),name:v,words:[]};S.decks.push(d);S.active=d.id;save();resetModes();render();MG='words';drawMgr();toast('Deck created. Add words below.')}
+function delDeck(id){
+  const d=S.decks.find(x=>x.id===id);if(!d||S.decks.length<2)return;if(!confirm(`Delete deck “${d.name}” and its ${d.words.length} words?`))return;
+  S.decks=S.decks.filter(x=>x.id!==id);if(S.active===id)S.active=S.decks[0].id;save();resetModes();render();drawMgr();
+}
+function exportJSON(){
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}));a.download='tr-hy-trainer-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();toast('Backup downloaded')}
+  catch(e){copy(JSON.stringify(S,null,2),'Download blocked, so the backup was copied instead')}
+}
+function readFile(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('#imt').value=r.result;toast('File loaded. Choose an import option.')};r.readAsText(f)}
+function importDo(merge){
+  let d;try{d=clean(JSON.parse($('#imt').value))}catch(e){}
+  if(!d)return toast('That is not a valid backup');
+  if(!merge){if(!confirm('Replace ALL current decks with the backup?'))return;S=d}
+  else{const ex=new Set(S.decks.map(x=>x.id));d.decks.forEach(x=>{if(ex.has(x.id)){x.id=uid()}S.decks.push(x)})}
+  save();resetModes();render();drawMgr();toast('Import complete');
+}
+
+/* ============ Keyboard shortcuts (off while typing or in dialogs) ============ */
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setTimeout(()=>b.blur(),0)});
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(modalOpen()){if(e.key==='Escape')closeMgr();return}
+  if(!$('#gate').classList.contains('hidden'))return;
+  const tg=e.target,tag=tg.tagName,typing=tag==='TEXTAREA'||tag==='SELECT'||(tag==='INPUT'&&tg.type!=='checkbox');
+  if(typing){
+    if(e.key==='Enter'&&tg.id==='yin'){e.preventDefault();yCheck(tg.value)}
+    if(e.key==='Escape')tg.blur();
+    return;
+  }
+  const k=e.key.toLowerCase();
+  if(k==='l'){listen();return}
+  if(T.on){
+    if(T.stage!=='run')return;
+    if(k==='1'||k==='x')tGrade(false);else if(k==='2'||k==='c')tGrade(true);else if(k==='3'||k==='s')tSkip();
+    else if(k===' '||k==='r'){e.preventDefault();T.rev=!T.rev;render()}else if(k==='h')tHint();else if(k==='arrowup'||k==='arrowdown'){e.preventDefault();tAcc(k==='arrowup'?1:-1)}else if(k==='arrowleft'||k==='arrowright'){e.preventDefault();tConf(k==='arrowright'?1:-1)}
+    return;
+  }
+  const m=G.mode;
+  if(m==='flash'){
+    if(k===' '){e.preventDefault();flip()}else if(k==='1')mark('unk');else if(k==='2')mark('known');
+    else if(k==='arrowleft')nav(-1);else if(k==='arrowright')nav(1);
+  }else if(m==='weak'||m==='review'){
+    const f=m==='weak'?wAns:rvAns;
+    if(k===' '){e.preventDefault();flip()}else if(k==='1')f(false);else if(k==='2')f(true);
+  }else if(m==='mc'){
+    if(M.done&&(k==='enter'||k===' '||k==='arrowright')){e.preventDefault();mcNext();render()}
+    else if(!M.done&&M.q&&/^[1-4]$/.test(k)&&M.q.opts[+k-1])mcAns(M.q.opts[+k-1].id);
+  }else if((m==='type'||m==='dict')&&Y.done&&(k==='enter'||k==='arrowright')){e.preventDefault();yNext();render()}
+});
+window.addEventListener('beforeunload',save);
+function applyTheme(t){document.documentElement.dataset.theme=t;$('#themebtn').textContent=t==='light'?'Dark theme':'Light theme'}
+function toggleTheme(){const t=document.documentElement.dataset.theme==='light'?'dark':'light';try{localStorage.setItem('trhy-theme',t)}catch(e){}applyTheme(t)}
+let th='dark';try{th=localStorage.getItem('trhy-theme')||'dark'}catch(e){}
+applyTheme(th);
+render();
+</script>
+</body>
+</html>

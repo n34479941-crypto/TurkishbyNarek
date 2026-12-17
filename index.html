@@ -139,9 +139,574 @@ const DIP=[
 ["-DAn -nIn duyduğu memnuniyeti / memnunluğu dile getirmek","ինչ-որ բանից գոհունակություն հայտնել","verb phrase","RU: выражать удовлетворение"]
 ];
 const HINTS={sigorta:'Sağlık sigortası, araba sigortası',abone:'Abone olmak',acil:'Acil servis',ev:'Evde oturmak',su:'Bir bardak su',ekmek:'Taze ekmek',kitap:'Kitap okumak',okul:'Okula gitmek',arkadaş:'Yakın arkadaş',güzel:'Güzel bir gün',merhaba:'A common greeting',teşekkürler:'Polite thanks',ödeme:'Ödeme yapmak',sözleşme:'Sözleşme imzalamak'};
+/* Your four word lists. One "Turkish — Armenian" pair per line; parsed on first run only (tracked in S.seeded). */
+const DECKS2=[
+["Original List",`ada — կղզի
+akıllı — խելացի
+altın — ոսկի
+ana yemek — հիմնական ճաշատեսակ
+apartman — բազմաբնակարան շենք
+aptal — հիմար
+âşık — սիրահարված
+aşk — սեր
+avuç — ափ
+baklava — փախլավա
+beyaz — սպիտակ
+bez — լաթ, կտոր
+bıyık — բեղ
+biber — պղպեղ
+bol — առատ, լայն
+börek — բյորեկ, շերտավոր կարկանդակ
+bulut — ամպ
+büfe — բուֆետ, կրպակ
+cadde — պողոտա
+çikolata — շոկոլադ
+çim — խոտ, սիզամարգ
+çizgi — գիծ
+çöp — աղբ
+dalgalı — ալիքավոր
+damar — երակ
+demet — փունջ
+dengesiz — անհավասարակշիռ
+dilim — շերտ, կտոր
+dosdoğru — ուղիղ, անկեղծ
+dürüst — ազնիվ
+düşünceli — հոգատար, մտածկոտ
+düzenli — կանոնավոր, կարգապահ
+ecza dolabı — դեղապահարան
+ela — դեղնաշագանակագույն, պնդուկագույն
+emir — հրաման
+enerjik — եռանդուն
+esprili — սրամիտ
+et — միս
+faydalı — օգտակար
+gece — գիշեր
+gerekli — անհրաժեշտ
+gökyüzü — երկինք
+gözlük — ակնոց
+güleryüzlü — ժպտերես, բարեհամբույր
+güvenilir — վստահելի
+harika — հրաշալի
+hayvan — կենդանի
+huzurlu — խաղաղ, հանգիստ
+ihtiyaç — կարիք
+ilaç — դեղ, դեղամիջոց
+inatçı — համառ
+istek — ցանկություն
+kadayıf — քադայիֆ
+kadeh — բաժակ, գավաթ
+kap — աման, տարա
+kapıcı — դռնապան
+karabiber — սև պղպեղ
+karınca — մրջյուն
+karizmatik — խարիզմատիկ
+karpuz — ձմերուկ
+kâse — թաս
+kekik — ուրց
+kemer — գոտի
+kenar — եզր, ծայր
+kısım — մաս
+kıyma — աղացած միս
+kızıl — կարմրավուն, հրակարմիր
+kilogram — կիլոգրամ
+klinik — կլինիկա
+konu — թեմա, հարց
+korkak — վախկոտ
+köfte — կոլոլակ, քյուֆթա
+kurabiye — թխվածքաբլիթ
+kuşbaşı — մանր կտրատած միս
+kutsal — սուրբ
+küp — խորանարդ
+lahmacun — լահմաջո
+levha — ցուցանակ, տախտակ
+lezzetli — համեղ
+lokum — լոխում
+makarna — մակարոն
+malzeme — բաղադրիչ, նյութ
+maydanoz — մաղադանոս
+menü — ճաշացանկ
+meraklı — հետաքրքրասեր
+meslek — մասնագիտություն
+mesut — երջանիկ
+miktar — քանակ
+mutlaka — անպայման
+müşteri — հաճախորդ
+müze — թանգարան
+naz — նազանք, քմահաճույք
+neşeli — ուրախ, կենսուրախ
+otopark — ավտոկայանատեղի
+öneri — առաջարկ
+patlıcan — սմբուկ
+perde — վարագույր
+peynir — պանիր
+pizza — պիցցա
+porsiyon — բաժին
+profil — պրոֆիլ
+prospektüs — գրքույկ, բուկլետ
+rüya — երազ
+rüzgâr — քամի
+sabır — համբերություն
+sakal — մորուք
+salata — աղցան
+salyangoz — խխունջ
+saman — ծղոտ
+saygı — հարգանք
+sevgi — սեր, գթասրտություն
+sevimli — սիրուն, սիրելի
+sıvı — հեղուկ
+sifon — ջրքաշ, սիֆոն
+sigara — ծխախոտ
+sipariş — պատվեր
+site — կայք, բնակելի համալիր
+soğan — սոխ
+soğuk — սառը
+sosyal paylaşım — սոցիալական ցանց / հրապարակում
+su — ջուր
+şarap — գինի
+şeker — շաքար
+şirin — սիրուն, հմայիչ
+şiş — շամփուր
+tane — հատ
+tarif — բաղադրատոմս, նկարագրություն
+tatlı — քաղցր, քաղցրավենիք
+tava — թավա
+tavsiye — խորհուրդ
+tecrübe — փորձառություն
+tek — միակ, առանձին
+ten — մաշկ, երանգ
+tramvay — տրամվայ
+tuvalet — զուգարան
+tuz — աղ
+uyarı — զգուշացում
+veteriner — անասնաբույժ
+yağ — յուղ, ճարպ
+yağmur — անձրև
+yarar — օգուտ
+yarışma — մրցույթ
+yaşam — կյանք
+yeterince — բավականաչափ
+yorgan — վերմակ
+yumurta — ձու
+yüksek — բարձր
+zarar — վնաս
+acele etmek — շտապել
+anlatmak — պատմել, բացատրել
+bağlamak — կապել
+basmak — սեղմել, տպել
+beğenmek — հավանել
+bıkmak — ձանձրանալ, հոգնել
+çağırmak — կանչել, հրավիրել
+çekmek — քաշել, նկարահանել
+çırpmak — հարել, թափահարել
+dizmek — շարել
+doğramak — կտրատել
+doldurmak — լցնել
+dökmek — թափել
+duymak — լսել
+düşünmek — մտածել
+düzenlemek — կազմակերպել, կարգավորել
+eklemek — ավելացնել
+geç kalmak — ուշանալ
+göndermek — ուղարկել
+hapşırmak — փռշտալ
+haşlamak — խաշել
+hatırlamak — հիշել
+ısmarlamak — հյուրասիրել, պատվիրել
+ihmal etmek — անտեսել, անփութության մատնել
+ilave etmek — հավելել, ավելացնել
+ilerlemek — առաջ գնալ, զարգանալ
+isyan etmek — ապստամբել, ընդվզել
+işaretlemek — նշել, նշան անել
+kavga etmek — վիճել, կռվել
+kaynatmak — եռացնել
+kızartmak — տապակել
+kızmak — բարկանալ
+kopmak — պոկվել, կտրվել
+oluşturmak — ստեղծել, ձևավորել
+önermek — առաջարկել
+özen göstermek — խնամքով վերաբերվել, ուշադրություն դարձնել
+park etmek — կայանել
+pişirmek — եփել, թխել
+rendelemek — քերել (քերիչով)
+saklamak — թաքցնել, պահել
+sıralamak — դասավորել, թվարկել
+süslemek — զարդարել
+süzmek — քամել
+tamamlamak — ավարտել, լրացնել
+tarif etmek — նկարագրել
+tükenmek — սպառվել, վերջանալ
+usanmak — հոգնել, ձանձրանալ
+uzatmak — մեկնել, երկարացնել
+yağmak — տեղալ
+itmek — հրել
+merak etmek — հետաքրքրվել, անհանգստանալ
+numaralandırmak — համարակալել
+silmek — ջնջել, մաքրել
+yalan söylemek — ստել
+yerleştirmek — տեղադրել, տեղավորել
+Afiyet olsun. — Բարի ախորժակ։
+Çok yaşayın. — Առողջ եղեք։ (Շատ ապրեք։)
+Elinize sağlık. — Անուշ լինի, ձեռքերդ դալար։
+Hayırlı olsun. — Բարի լինի, շնորհավոր։
+Kolay gelsin. — Հաջողություն, թեթև լինի։`],
+["Second List",`alaycı — ծաղրական, հեգնական
+alışkanlık — սովորություն
+alkol — ալկոհոլ
+ampul — լամպ
+as — աս, տուզ, արքայական
+ay — լուսին, ամիս
+bağımlılık — կախվածություն
+baklagil — լոբազգի
+beslenme — սնուցում, սննդակարգ
+beyaz — սպիտակ
+bilgin — գիտնական, գիտուն
+bolca — առատորեն, շատ
+bordo — մուգ կարմիր, բորդո
+buluş — գյուտ, հայտնագործություն
+cömert — առատաձեռն
+çizgi film — մուլտֆիլմ
+demokrasi — ժողովրդավարություն
+deney — փորձ (գիտական)
+derbi — դերբի
+dük — դուքս
+düşes — դքսուհի
+egzersiz — վարժություն
+ekonomi — տնտեսություն
+emekli — թոշակառու
+erişkin — չափահաս
+esnek — ճկուն
+fare — մուկ, մկնիկ
+fırsatçı — պատեհապաշտ
+gazetecilik — լրագրություն
+gece — գիշեր
+gündüz — ցերեկ
+hayalci — երազկոտ
+hırsız — գող
+hizmetçi — սպասավոր, ծառա
+hükümdar — տիրակալ, միապետ
+ışın — ճառագայթ
+idareci — կառավարիչ, ղեկավար
+ihtiyaç — կարիք
+iletişim — հաղորդակցություն
+ilginç — հետաքրքիր
+ilk — առաջին
+iskelet — կմախք
+kahkaha — քրքիլ, բարձր ծիծաղ
+kahraman — հերոս
+kalsiyum — կալցիում
+kanat — թև
+kaplumbağa — կրիա
+kemik — ոսկոր
+kırmızı — կարմիր
+kolesterol — խոլեստերին
+komutan — հրամանատար
+konforlu — հարմարավետ
+kongre — կոնգրես, համագումար
+koyun — ոչխար, ծոց
+kristal — բյուրեղ
+kurnaz — խորամանկ
+kuruyemiş — չրեղեն և ընդեղեն
+kültür — մշակույթ
+lacivert — մուգ կապույտ
+lakap — մականուն
+lodos — հարավարևմտյան քամի
+madde — նյութ, կետ
+magazin — ամսագիր, շոու-բիզնես
+mağaza — խանութ
+meşgul — զբաղված
+metre — մետր
+mizaç — բնավորություն, խառնվածք
+mucit — գյուտարար
+muhteşem — հոյակապ, շքեղ
+müdür — տնօրեն
+müfettiş — տեսուչ
+müze — թանգարան
+nargile — նարգիլե
+okyanus — օվկիանոս
+ödül — պարգև, մրցանակ
+politika — քաղաքականություն
+protein — սպիտակուց
+puan — միավոր
+radyo dalgası — ռադիոալիք
+reçete — դեղատոմս, բաղադրատոմս
+romancı — վիպասան
+rütbe — կոչում, աստիճան
+saf — մաքուր, միամիտ
+sahil — ափ, ծովափ
+saniye — վայրկյան
+sarı — դեղին
+satış — վաճառք
+sene — տարի
+sıradan — սովորական
+sinyal — ազդանշան
+siyah — սև
+şövalye — ասպետ
+takım — թիմ, հավաքածու
+takma — կեղծ, դրովի
+tavan — առաստաղ
+tavşan — նապաստակ
+teleskop — աստղադիտակ
+telsiz — ռադիոկապ, անլար
+toplantı — ժողով, հանդիպում
+tür — տեսակ, ժանր
+ünvan — տիտղոս, կոչում
+usta — վարպետ
+vasıta — փոխադրամիջոց, միջոց
+yazar — գրող
+yolculuk — ճանապարհորդություն
+affetmek — ներել
+bastırmak — ճնշել, տպել
+icat etmek — հայտնագործել, հորինել
+ilerlemek — առաջ շարժվել
+incelemek — ուսումնասիրել, քննել
+kazanmak — շահել, վաստակել
+keşfetmek — բացահայտել, հայտնագործել
+mezun olmak — ավարտել (ուսումնական հաստատություն)
+yayımlamak — հրապարակել, հրատարակել`],
+["Third List",`abone — բաժանորդ
+acil — շտապ, անհետաձգելի
+adım — քայլ
+araç — միջոց, փոխադրամիջոց
+arıza — անսարքություն, խափանում
+bedel — գին, փոխհատուցում
+bilek — դաստակ
+borç — պարտք
+boru — խողովակ
+büyüklük — մեծություն, չափ
+büyüleyici — հմայիչ, կախարդող
+civar — շրջակայք, մոտակայք
+çöp — աղբ
+davranış — վարքագիծ
+deneyim — փորձառություն
+depozito — ավանդ, երաշխիքային գումար
+doğalgaz — բնական գազ
+döşeme — հատակածածկ, պաստառապատում
+durum — վիճակ, իրավիճակ
+eğitim — կրթություն, ուսուցում
+emlak — անշարժ գույք
+endişeli — անհանգիստ, մտահոգ
+etki — ազդեցություն
+evlilik — ամուսնություն
+fatura — հաշիվ-ապրանքագիր, վճարման հաշիվ
+fiyat — գին
+fonksiyon — գործառույթ, ֆունկցիա
+garip — տարօրինակ
+günlük — օրական, օրագիր
+güvenlik — անվտանգություն
+halat — պարան, ճոպան
+ham — հում, անփորձ
+ısıtma — ջեռուցում
+ıslak — թաց
+içerik — բովանդակություն
+ihtiyaç — կարիք
+ilan — հայտարարություն, գովազդ
+imdat — օգնություն, փրկություն
+iş bölümü — աշխատանքի բաժանում
+işlem — գործողություն, գործարք
+jandarma — ժանդարմերիա
+kaban — վերարկու
+kanat — թև
+kiralık — վարձով տրվող
+kombi — կոմբի (ջեռուցման կաթսա)
+konum — դիրք, տեղադրություն
+koza — բոժոժ
+lavabo — լվացարան
+lüks — շքեղ
+manzara — տեսարան
+masrafsız — անծախս, առանց ծախսի
+mevki — դիրք, վայր
+muhit — միջավայր, թաղամաս
+müstakil — առանձին, անկախ (տուն)
+nezih — պատշաճ, մաքուր, հարգալից
+ödeme — վճարում
+ömür — կյանք, կյանքի տևողություն
+özellik — հատկություն, առանձնահատկություն
+pazarlık — սակարկություն
+pil — մարտկոց
+sahip — տեր, ունեցող
+satır — տող
+satış — վաճառք
+sızıntı — արտահոսք
+sigorta — ապահովագրություն, ապահովիչ
+sözleşme — պայմանագիր
+şofben — ջրատաքացուցիչ
+tarife — սակագին
+taşınma — տեղափոխում, բնակարանափոխություն
+temel — հիմք, հիմնական
+tesisatçı — ջրմուղ-կոյուղու վարպետ, սանտեխնիկ
+tuhaf — տարօրինակ
+tüketim — սպառում
+ulaşım — տրանսպորտ, հաղորդակցություն
+uygun — հարմար, համապատասխան
+uyum — ներդաշնակություն, համապատասխանություն
+vali — նահանգապետ, վալի
+vana — փական, վենտիլ
+vergi — հարկ
+yakınlık — մտերմություն, մոտիկություն
+yapışık — կպած, միացված
+yuva — բույն, բնիկ
+zam — թանկացում, աշխատավարձի բարձրացում
+acele etmek — շտապել
+akıtmak — հոսեցնել, թափել
+atıştırmak — թեթև ուտել, խորտիկ ուտել
+ayırmak — առանձնացնել, բաժանել
+basmak — սեղմել, տպել
+benzemek — նմանվել
+boşaltmak — դատարկել
+bozulmak — փչանալ, խախտվել
+değerlendirmek — գնահատել, օգտագործել
+dikkat çekmek — ուշադրություն գրավել
+doldurmak — լցնել
+eğmek — թեքել, կռացնել
+fışkırmak — ժայթքել, ցայտել
+harcamak — ծախսել
+ısınmak — տաքանալ
+ilerletmek — առաջ մղել, զարգացնել
+karşılaşmak — հանդիպել, բախվել
+kopmak — պոկվել, ընդհատվել
+kurtulmak — ազատվել, փրկվել
+önermek — առաջարկել
+patlamak — պայթել
+sığmak — տեղավորվել
+sıkışmak — սեղմվել, խցանվել
+sızdırmak — արտահոսել տալ
+söndürmek — հանգցնել
+takip etmek — հետևել
+tartışmak — քննարկել, վիճել
+telaşlanmak — անհանգստանալ, շփոթվել
+tercih etmek — նախընտրել
+teslim etmek — հանձնել
+tıkanmak — խցանվել
+uğraşmak — զբաղվել, ջանալ
+yadırgamak — խորթ համարել, տարօրինակ ընդունել
+yansıtmak — արտացոլել
+yardımcı olmak — օգնել
+yığmak — կուտակել, դիզել
+zenginleşmek — հարստանալ
+başının etini yemek — գլուխը տանել (անընդհատ խնդրելով կամ խոսելով)
+kalbini fethetmek — սիրտը գրավել`],
+["Diplomacy & International Relations",`-A katkı sağlamak // -A katkıda bulunmak // -DA -nIn katkısı olmak — ներդրում ունենալ
+Avrupa Birliği üyesi olarak — որպես Եվրոպական միության անդամ
+Avrupa Birliğine üye — Եվրոպական միության անդամ
+eşit ve karşılıklı çıkara dayalı stratejik işbirliği — հավասար և փոխադարձ շահի վրա հիմնված ռազմավարական համագործակցություն
+çok kutuplu dünya — բազմաբևեռ աշխարհ
+tek kutuplu dünya — միաբևեռ աշխարհ
+-nIn önemine dikkat çekmek — ուշադրություն հրավիրել ինչ-որ բանի կարևորության վրա
+-A öncelikli önem vermek — առաջնահերթ կարևորություն տալ
+sorunların çözümünde — խնդիրների լուծման գործում
+-I çözüme kavuşturmak // -A çözüm getirmek / bulmak — լուծել (հարցը, խնդիրը)
+görüşmeler yoluyla çözüm bulmak — բանակցությունների միջոցով լուծում գտնել
+heyetler arası görüşmeler — պատվիրակությունների միջև բանակցություններ
+hükümetler arası görüşmeler — միջկառավարական բանակցություններ
+...ve... ile ayrı ayrı görüşmek — առանձին հանդիպել/բանակցել ...-ի և ...-ի հետ
+görüşmelerin perde arkasında — բանակցությունների կուլիսներում
+basın — մամուլ
+ortak basın toplantısı düzenlemek / yapmak — համատեղ մամուլի ասուլիս կազմակերպել / անցկացնել
+Güvenlik (ği) — անվտանգություն
+güvenliğin güçlendirilmesi — անվտանգության ամրապնդում
+yönetim — կառավարում, ղեկավարություն
+[-mAsI konusunda] resmi temaslara başlamak — [ինչ-որ բանի վերաբերյալ] պաշտոնական շփումներ սկսել
+üst düzey yetkililer — բարձրաստիճան պաշտոնյաներ
+resmi karşılama töreni — պաշտոնական դիմավորման արարողություն
+selamlama konuşmalarında bulunmak — ողջույնի ելույթներ ունենալ
+doğal gaz alım sözleşmesi — բնական գազի գնման պայմանագիր
+protokol çerçevesinde — արձանագրության շրջանակներում
+boru hattı (döşemek) — խողովակաշար (անցկացնել)
+petrol boru hattı — նավթամուղ
+doğal gaz boru hattı — գազամուղ
+dostluk ve işbirliğine dayalı ilişkiler — բարեկամության և համագործակցության վրա հիմնված հարաբերություններ
+...ile... arasındaki ilişkiler — հարաբերությունները ...-ի և ...-ի միջև
+ikili ilişkiler — երկկողմ հարաբերություններ
+çok yönlü / taraflı ilişkiler — բազմակողմ / բազմակողմանի հարաբերություններ
+çok yönlü dostluk ilişkilerinin gelişmesini sağlamak — ապահովել բազմակողմ բարեկամական հարաբերությունների զարգացումը
+ilişkileri geliştirmek / derinleştirmek / pekiştirmek / güçlendirmek — զարգացնել / խորացնել / ամրապնդել / հզորացնել հարաբերությունները
+çeşitli alanlardaki ortak çalışmalar ile ilişkilerin daha da derinleşmesi — տարբեր ոլորտներում համատեղ աշխատանքների միջոցով հարաբերությունների էլ ավելի խորացումը
+nükleer enerjinin barışçıl amaçlarla kullanımı — միջուկային էներգիայի օգտագործումը խաղաղ նպատակներով
+nükleer tesisler — միջուկային օբյեկտներ
+(her yönden) -I ele almak — քննարկել / դիտարկել (բազմակողմանիորեն)
+-DA mutabakata / anlaşmaya varmak // -DA mutabakat sağlamak // -DA uzlaşmak — համաձայնության գալ
+mutabık kalınan // uzlaşılan konular — հարցեր, որոնց շուրջ ձեռք է բերվել համաձայնություն
+bir takım / bir sürü / bir dizi — մի շարք (աշխատանքներ ևն)
+-I tahsis etmek — հատկացնել
+görüşmelerin ardından — բանակցություններից հետո
+görüşmeler sonucunda — բանակցությունների արդյունքում
+-nIn katılımıyla — ինչ-որ մեկի մասնակցությամբ
+ile bir araya gelmek — հանդիպել ինչ-որ մեկի հետ
+akşam yemeğinde bir araya gelmek — հանդիպել ընթրիքի շուրջ
+görüşmeler / müzakereler — բանակցություններ
+zirve görüşmesi / görüşmeleri // zirve — գագաթնաժողով, բարձր մակարդակի հանդիպում/բանակցություններ
+genişletilmiş ikili görüşmeler — ընդլայնված երկկողմ բանակցություններ
+Görüşmeler içten // dostane bir hava içinde // karşılıklı anlayış havası içinde geçti. — Բանակցություններն անցան անկեղծ // բարեկամական մթնոլորտում // փոխըմբռնման մթնոլորտում։
+Görüşmelerden bir sonuç alınamadı. — Բանակցություններից արդյունք չստացվեց։
+Görüşmeler başarısızlıkla sonuçlandı. — Բանակցություններն ավարտվեցին անհաջողությամբ։
+çok verimli ve olumlu bir görüşme gerçekleştirmek — անցկացնել շատ արդյունավետ և դրական հանդիպում/բանակցություն
+[-mAsI konusunda] görüşmeleri yürütmek / yapmak / görüşmek // görüşmelerde bulunmak — վարել / անցկացնել բանակցություններ [ինչ-որ բանի վերաբերյալ]
+görüşmeleri baltalamak — տապալել / խափանել բանակցությունները
+ülke / memleket (ti) — երկիր
+güç ülke — գերտերություն
+üçüncü dünya ülkeleri — երրորդ աշխարհի երկրներ
+protokolleri (anlaşmaları) imzalamak // -A imza koymak — ստորագրել արձանագրությունները (համաձայնագրերը)
+ortak deklarasyonu parafe etmek — նախաստորագրել համատեղ հռչակագիրը
+ortaklık (ğı) / partnerlik — գործընկերություն
+stratejik ortaklığı / partnerliği derinleştirmek — խորացնել ռազմավարական գործընկերությունը
+partnerlik için zemin hazırlamak — հող նախապատրաստել գործընկերության համար
+farklılık (ğı) kazandırmak — որակական փոփոխություններ մտցնել / հաղորդել
+daha ileri seviye(ler)e ulaşmak — հասնել ավելի բարձր մակարդակի (օրինակ՝ համագործակցության)
+-I daha üst seviyeye çıkarmak — բարձրացնել ավելի բարձր մակարդակի
+yeni boyutlara / ufuklara ulaşmak — հասնել նոր հարթությունների / հորիզոնների
+-A (yeni) ivme / hız kazanmak (kazandırmak) — (նոր) թափ / արագություն հաղորդել (ստանալ)
+son bulmak / dolmak — ավարտվել, սպառվել (պայմանագրի ժամկետի մասին)
+Protokol ömrünü tamamladı / doldurdu. — Արձանագրության գործողության ժամկետը լրացավ։
+-I ziyaret etmek — այցելել
+-DA ziyarette bulunmak — այցով գտնվել որևէ տեղ
+-A ziyaret yapmak / gerçekleştirmek — այց կատարել որևէ տեղ
+resmi ziyarette bulunmak üzere -A gelmek — պաշտոնական այցով ժամանել որևէ տեղ
+çalışma ziyareti için -A gelmek — աշխատանքային այցով ժամանել որևէ տեղ
+-DA iş ziyaretinde bulunmak — աշխատանքային այցով գտնվել որևէ տեղ
+Cumhurbaşkanı / Devlet Başkanı sıfatıyla yurtdışı gezisi yapmak — արտասահմանյան ուղևորություն կատարել որպես նախագահ / պետության ղեկավար
+Rusya Başbakanı'nın başkanlığındaki heyet (ti) — Ռուսաստանի վարչապետի գլխավորած պատվիրակությունը
+başında ... bulunan heyet // -nIn başkanlık ettiği heyet — ...-ի գլխավորած պատվիրակությունը
+beraberindeki heyet — ուղեկցող պատվիրակությունը
+beraberindekiler — ուղեկցող անձինք
+beş kişilik heyet // beş kişiden oluşan heyet // sayısı beşi bulan heyet — հինգ հոգանոց պատվիրակություն
+bir günlük çalışma ziyareti — մեկօրյա աշխատանքային այց
+resmi ziyaret — պաշտոնական այց
+gayriresmi ziyaret — ոչ պաշտոնական այց
+tarihi ziyaret — պատմական այց
+(üç günlük) Çin ziyareti — (եռօրյա) այց Չինաստան
+bir gün ara ile yapılan ziyaretler — մեկ օր ընդմիջումով իրականացվող այցեր
+Türkiye Cumhurbaşkanı'nın Rusya ziyaretinin ilk günü — Թուրքիայի նախագահի՝ Ռուսաստան այցի առաջին օրը
+80 yılın ardından // 80 yıl aradan sonra [yapılan] ilk ziyaret — 80 տարվա ընդմիջումից հետո [կատարված] առաջին այցը
+-I öngörmek — նախատեսել
+anlaşma — համաձայնագիր, պայմանագիր
+anlaşmada ayrı bir madde olarak yer almak — համաձայնագրում ընդգրկվել որպես առանձին կետ
+işbirliği / elbirliği — համագործակցություն, փոխգործակցություն
+iki taraflı işbirliği — երկկողմ համագործակցություն
+çok boyutlu işbirliği — բազմաչափ / բազմակողմ համագործակցություն
+barış, dostluk, işbirliği pekiştirmek / sağlamlaştırmak — ամրապնդել խաղաղությունը, բարեկամությունը, համագործակցությունը
+işbirliğini öngören protokollerin imza törenine katılmak — մասնակցել համագործակցություն նախատեսող արձանագրությունների ստորագրման արարողությանը
+(yüksek misafiri / konuğu) ağırlamak / kabul etmek — ընդունել (բարձրաստիճան հյուրին)
+-nIn ricası üzerine kabul etmek — ընդունել [հյուրին] ինչ-որ մեկի խնդրանքով
+hüsnü kabul (göstermek) — ջերմ ընդունելություն (ցուցաբերել)
+-nIn daveti üzerine // -nIn davetlisi olarak // -nIn davetiyle — ինչ-որ մեկի հրավերով
+-DAn -nIn duyduğu memnuniyeti / memnunluğu dile getirmek — գոհունակություն հայտնել ինչ-որ բանից / ինչ-որ մեկի վերաբերյալ`]
+];
+function parseDeck(txt,ru={}){
+  return txt.trim().split('\n').map(l=>{
+    const i=l.indexOf(' — ');if(i<0)return null;
+    const tr=l.slice(0,i).trim(),hy=l.slice(i+3).trim();
+    return mk(tr,hy,/(mak|mek)$/.test(tr)&&!/\byemek$/.test(tr)?'verb':tr.split(/\s+/).length>2?'phrase':'',ru[tr]||'');
+  }).filter(Boolean);
+}
 function seed(d){
   d.seeded=d.seeded||[];
   if(!d.seeded.includes('hints1')){d.seeded.push('hints1');d.decks.forEach(k=>k.words.forEach(w=>{if(!w.note&&HINTS[w.tr])w.note=HINTS[w.tr]}))}
+  if(!d.seeded.includes('decks2')){
+    d.seeded.push('decks2');
+    if(!d.seeded.includes('dip1'))d.seeded.push('dip1'); // new installs get the full Diplomacy deck instead of the short one
+    const ru=Object.fromEntries(DIP.map(x=>[x[0],x[3]])); // keep the Russian originals as notes where the phrase matches
+    DECKS2.forEach(([name,txt],i)=>d.decks.push({id:'ls'+(i+1),name,words:parseDeck(txt,ru)}));
+  }
   if(!d.seeded.includes('dip1')){d.seeded.push('dip1');const k={id:'dip1',name:'Diplomatic Visits',words:DIP.map(x=>mk(...x))};d.decks.push(k);d.active=k.id}
   return d;
 }
